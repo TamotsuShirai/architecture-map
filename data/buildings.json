@@ -1,0 +1,908 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-11T04:39:28Z",
+  "preset": "japan",
+  "count": 49,
+  "buildings": [
+    {
+      "id": "Q2090752",
+      "name": "NTTドコモ代々木ビル",
+      "name_en": "NTT Docomo Yoyogi Building",
+      "architects": [
+        "鹿島建設",
+        "NTTファシリティーズ"
+      ],
+      "inception_year": 2000,
+      "latitude": 35.684361,
+      "longitude": 139.70325,
+      "country": "日本",
+      "location": "渋谷区",
+      "styles": [
+        "アール・ヌーヴォー建築"
+      ],
+      "summary": "NTTドコモ代々木ビル（エヌ・ティ・ティドコモよよぎビル：英: NTT Docomo Yoyogi Building）は、東京都渋谷区千駄ヶ谷にあるNTTドコモの超高層ビル。通称ドコモタワー。新宿駅の南側及び代々木駅の東側に位置する。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/NTT%20DoCoMo%20Yoyogi%20Building%202009%20cropped.jpg?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/NTT%E3%83%89%E3%82%B3%E3%83%A2%E4%BB%A3%E3%80%85%E6%9C%A8%E3%83%93%E3%83%AB",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q2090752"
+    },
+    {
+      "id": "Q2201650",
+      "name": "The Kitahama",
+      "name_en": "The Kitahama",
+      "architects": [
+        "三菱地所"
+      ],
+      "inception_year": 2009,
+      "latitude": 34.689222,
+      "longitude": 135.507194,
+      "country": "日本",
+      "location": "高麗橋",
+      "styles": [],
+      "summary": "The Kitahama（ザ・キタハマ）とは、大阪府大阪市中央区高麗橋1丁目にある超高層マンション。北浜タワーと呼ばれることもある。サブネーミングとして住宅ゾーンをThe Kitahama Tower、付属の商業施設ゾーンをThe Kitahama Plazaと呼び、併せてThe Kitahama Tower & Plazaとしている。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20Kitahama%20Tower%20%26%20Plaza.jpg?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/The_Kitahama",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q2201650"
+    },
+    {
+      "id": "Q988508",
+      "name": "せんだいメディアテーク",
+      "name_en": "Sendai Mediatheque",
+      "architects": [
+        "伊東豊雄"
+      ],
+      "inception_year": 2001,
+      "latitude": 38.265556,
+      "longitude": 140.865556,
+      "country": "日本",
+      "location": "青葉区",
+      "styles": [],
+      "summary": "せんだいメディアテーク（英: sendai mediatheque）は、宮城県仙台市青葉区にある公共施設である。定禅寺通り沿いにある。仙台市民図書館、イベントスペース、ギャラリー、スタジオなどからなる。2001年（平成13年）1月に開館した。特殊な構造の建築物であり、建築家の伊東豊雄の代表作品の一つでもある。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sendai%20Mediatheque%202009.jpg?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E3%81%9B%E3%82%93%E3%81%A0%E3%81%84%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2%E3%83%86%E3%83%BC%E3%82%AF",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q988508"
+    },
+    {
+      "id": "Q1133851",
+      "name": "サンリオピューロランド",
+      "name_en": "Sanrio Puroland",
+      "architects": [
+        "梓設計"
+      ],
+      "inception_year": 1990,
+      "latitude": 35.624444,
+      "longitude": 139.429167,
+      "country": "日本",
+      "location": "落合",
+      "styles": [],
+      "summary": "サンリオピューロランド（英語: Sanrio Puroland）は、日本の東京都多摩市にあるサンリオキャラクターをモチーフとした屋内型テーマパーク。株式会社サンリオの子会社である株式会社サンリオエンターテイメントが運営している。略称はSPL。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sanrio%20Puroland.jpg?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E3%82%B5%E3%83%B3%E3%83%AA%E3%82%AA%E3%83%94%E3%83%A5%E3%83%BC%E3%83%AD%E3%83%A9%E3%83%B3%E3%83%89",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1133851"
+    },
+    {
+      "id": "Q1137281",
+      "name": "フクダ電子アリーナ",
+      "name_en": "Fukuda Denshi Arena",
+      "architects": [
+        "日本設計"
+      ],
+      "inception_year": null,
+      "latitude": 35.577545,
+      "longitude": 140.122912,
+      "country": "日本",
+      "location": "川崎町",
+      "styles": [],
+      "summary": "フクダ電子アリーナ（フクダでんしアリーナ、英: Fukuda Denshi Arena）は、千葉県千葉市中央区の千葉市蘇我スポーツ公園内にある多目的球技場。施設は千葉市が所有し、株式会社千葉マリンスタジアム、ジェフユナイテッド株式会社など4社で構成される「SSP UNITED」が指定管理者として運営管理を行っている（詳細は千葉市蘇我スポーツ公園#指定管理者を参照）。 日本プロサッカーリーグ（Jリーグ）のジェフユナイテッド市原・千葉（ジェフ）がホームスタジアムとして使用している。 条例上の名称は「千葉市蘇我球技場」（ちばしそがきゅうぎじょう）だが、開業当初から医療機器の製造販売を行うフクダ電子が命名権を取得しており「フクダ電子アリーナ」（フクダでんしアリーナ、略称「フクアリ」）の名称を用いている（詳細は後述）。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Fukuda%20Denshi%20Arena%202011-12-10c.jpg?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E3%83%95%E3%82%AF%E3%83%80%E9%9B%BB%E5%AD%90%E3%82%A2%E3%83%AA%E3%83%BC%E3%83%8A",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1137281"
+    },
+    {
+      "id": "Q1030463",
+      "name": "モード学園コクーンタワー",
+      "name_en": "Mode Gakuen Cocoon Tower",
+      "architects": [
+        "丹下都市建築設計"
+      ],
+      "inception_year": 2008,
+      "latitude": 35.691667,
+      "longitude": 139.696944,
+      "country": "日本",
+      "location": "西新宿",
+      "styles": [
+        "ハイテク建築"
+      ],
+      "summary": "モード学園コクーンタワー（モードがくえんコクーンタワー）は、東京都新宿区西新宿に学校法人モード学園（現：学校法人日本教育財団）が建設した超高層ビルである。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/2024%20Cocoon%20Tower%2002.jpg?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%BC%E3%83%89%E5%AD%A6%E5%9C%92%E3%82%B3%E3%82%AF%E3%83%BC%E3%83%B3%E3%82%BF%E3%83%AF%E3%83%BC",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1030463"
+    },
+    {
+      "id": "Q1046736",
+      "name": "レインボーブリッジ",
+      "name_en": "Rainbow Bridge",
+      "architects": [
+        "川崎重工業"
+      ],
+      "inception_year": 1993,
+      "latitude": 35.636389,
+      "longitude": 139.763611,
+      "country": "日本",
+      "location": "港区",
+      "styles": [],
+      "summary": "レインボーブリッジ（Rainbow Bridge）は、東京都の港区芝浦地区と台場地区（港区台場および江東区有明）を結ぶ吊橋。1987年（昭和62年）着工、1993年（平成5年）竣工、同年8月26日開通。 全長約800メートルの二階建て構造で、上部は首都高速11号台場線、下部は中央に新交通システム「ゆりかもめ」、その両側には一般道路と歩道が通っている。 「レインボーブリッジ」の名前は「虹の橋」という意味で、一般公募により決められた愛称であり、正式名称は「東京港連絡橋」である。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Rainbow%20colored%20Rainbow%20Bridge%20at%20night.jpg?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E3%83%AC%E3%82%A4%E3%83%B3%E3%83%9C%E3%83%BC%E3%83%96%E3%83%AA%E3%83%83%E3%82%B8",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1046736"
+    },
+    {
+      "id": "Q2374140",
+      "name": "五島美術館",
+      "name_en": "Gotoh Museum",
+      "architects": [
+        "吉田五十八"
+      ],
+      "inception_year": 1960,
+      "latitude": 35.612195,
+      "longitude": 139.635294,
+      "country": "日本",
+      "location": "上野毛",
+      "styles": [],
+      "summary": "五島美術館（ごとうびじゅつかん）は、東京都世田谷区上野毛（かみのげ）にある美術館。1960年（昭和35年）4月18日に開館し、所蔵品は日本・東洋の古美術を中心に国宝5件、重要文化財50件を含む約5000件にのぼる。運営主体は公益財団法人五島美術館で、同法人は五島美術館および大東急記念文庫の運営を行っている。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gotoh%20Museum.JPG?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E4%BA%94%E5%B3%B6%E7%BE%8E%E8%A1%93%E9%A4%A8",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q2374140"
+    },
+    {
+      "id": "Q486192",
+      "name": "千葉マリンスタジアム",
+      "name_en": "ZOZO Marine Stadium",
+      "architects": [
+        "富家宏泰"
+      ],
+      "inception_year": 1990,
+      "latitude": 35.645239,
+      "longitude": 140.030922,
+      "country": "日本",
+      "location": "美浜区",
+      "styles": [],
+      "summary": "千葉マリンスタジアム（ちばマリンスタジアム）は、千葉県千葉市美浜区の幕張海浜公園Fブロックにある多目的野球場。プロ野球・パシフィック・リーグ（パ・リーグ）の千葉ロッテマリーンズが専用球場（本拠地）として使用している。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chiba%20Marine%20Stadium%202024.jpg?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E5%8D%83%E8%91%89%E3%83%9E%E3%83%AA%E3%83%B3%E3%82%B9%E3%82%BF%E3%82%B8%E3%82%A2%E3%83%A0",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q486192"
+    },
+    {
+      "id": "Q114067",
+      "name": "国立広島原爆死没者追悼平和祈念館",
+      "name_en": "Hiroshima National Peace Memorial Hall for the Atomic Bomb Victims",
+      "architects": [
+        "丹下健三"
+      ],
+      "inception_year": null,
+      "latitude": 34.39333,
+      "longitude": 132.45349,
+      "country": "日本",
+      "location": "中島町",
+      "styles": [],
+      "summary": "国立広島原爆死没者追悼平和祈念館（こくりつひろしまげんばくしぼつしゃついとうへいわきねんかん）は、広島県広島市中区中島町の平和記念公園内にある、被爆者を追悼する国立の施設である。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Hiroshima%20National%20Peace%20Memorial%20Hall%20for%20the%20Atomic%20Bomb%20Victims%202008%2001.JPG?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E5%9B%BD%E7%AB%8B%E5%BA%83%E5%B3%B6%E5%8E%9F%E7%88%86%E6%AD%BB%E6%B2%A1%E8%80%85%E8%BF%BD%E6%82%BC%E5%B9%B3%E5%92%8C%E7%A5%88%E5%BF%B5%E9%A4%A8",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q114067"
+    },
+    {
+      "id": "Q1138857",
+      "name": "国立文楽劇場",
+      "name_en": "National Bunraku Theatre",
+      "architects": [
+        "黒川紀章"
+      ],
+      "inception_year": 1984,
+      "latitude": 34.6675,
+      "longitude": 135.508611,
+      "country": "日本",
+      "location": "日本橋",
+      "styles": [
+        "ブルータリズム"
+      ],
+      "summary": "国立文楽劇場（こくりつぶんらくげきじょう、英語: National Bunraku Theatre）は、大阪府大阪市中央区にある劇場。独立行政法人日本芸術文化振興会国立文楽劇場部が運営する。文楽、日本舞踊、邦楽、大衆芸能の主催公演とこれらの公演のための劇場の貸付を行っている。また、大夫、三味線、人形遣などの伝承者の養成も行っている。 劇場は文楽劇場（総席数753席、文楽公演時（出語り床設置）731席、花道設置時677席）と小ホール（総席数159席）からなる。文楽劇場ではユネスコ無形文化遺産の「代表一覧表」に記載されている人形浄瑠璃・文楽の公演を中心に演劇や舞踊などが行われる。小ホールでは奇数月に落語・漫才・浪曲などの興行「上方演芸特選会」が開かれる。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/National%20Bunraku%20Theatre%20in%20201408.JPG?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E5%9B%BD%E7%AB%8B%E6%96%87%E6%A5%BD%E5%8A%87%E5%A0%B4",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1138857"
+    },
+    {
+      "id": "Q1138457",
+      "name": "国立能楽堂",
+      "name_en": "National Noh Theatre",
+      "architects": [
+        "大江宏"
+      ],
+      "inception_year": null,
+      "latitude": 35.680278,
+      "longitude": 139.708139,
+      "country": "日本",
+      "location": "千駄ヶ谷",
+      "styles": [],
+      "summary": "国立能楽堂（こくりつのうがくどう、英語：National Noh Theatre）は、東京都渋谷区千駄ヶ谷にある能楽専門の公演場。独立行政法人日本芸術文化振興会国立能楽堂部が運営する。能や狂言の主催公演と能楽の公演のための劇場の貸付を行っている。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/National-Noh-Theater-03.jpg?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E5%9B%BD%E7%AB%8B%E8%83%BD%E6%A5%BD%E5%A0%82",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1138457"
+    },
+    {
+      "id": "Q482446",
+      "name": "埼玉スタジアム2002",
+      "name_en": "Saitama Stadium 2002",
+      "architects": [
+        "梓設計"
+      ],
+      "inception_year": 2001,
+      "latitude": 35.903142,
+      "longitude": 139.717492,
+      "country": "日本",
+      "location": "美園",
+      "styles": [],
+      "summary": "埼玉スタジアム2002（さいたまスタジアムにまるまるに）は、埼玉県さいたま市緑区美園の埼玉スタジアム2002公園内にあるサッカー専用スタジアム。略称は「埼玉スタジアム」「埼スタ」。施設は埼玉県が所有し、埼玉スタジアム2002公園マネジメントネットワーク（代表団体：公益財団法人埼玉県公園緑地協会、構成団体：埼玉ビルメンテナンス協同組合、一般社団法人埼玉県造園業協会）が指定管理者として運営管理を行っている。 2002 FIFAワールドカップを日本で開催するために建設されたサッカー専用スタジアムの一つで、日本国内のサッカー専用競技場としては最大となる63,700人を収容し、日本プロサッカーリーグ（Jリーグ）、サッカー日本代表の国際Aマッチなどでも使用されている。こけら落としは2001年10月13日のJ1リーグ・浦和レッズvs横浜F・マリノスで、この試合の観客60,553人は当時のJリーグ最多記…",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Saitama%20stadium2002-1.jpg?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E5%9F%BC%E7%8E%89%E3%82%B9%E3%82%BF%E3%82%B8%E3%82%A2%E3%83%A02002",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q482446"
+    },
+    {
+      "id": "Q482581",
+      "name": "大分スポーツ公園総合競技場",
+      "name_en": "Ōita Stadium",
+      "architects": [
+        "竹中工務店",
+        "黒川紀章"
+      ],
+      "inception_year": 1998,
+      "latitude": 33.200556,
+      "longitude": 131.6575,
+      "country": "日本",
+      "location": "大分市",
+      "styles": [],
+      "summary": "大分スポーツ公園総合競技場（おおいたスポーツこうえんそうごうきょうぎじょう）は、大分県大分市の大分スポーツ公園内にある陸上競技場兼球技場。2025年1月1日から「クラサスドーム大分」（クラサスドームおおいた、略称「クラド」）の呼称を用いている。東京都港区に本社を置き、大分市に大分コンビナートを有するクラサスケミカルが命名権を持つ。 なお、2019年3月から2024年末の期間は親会社であるレゾナック・ホールディングスが命名権を取得していた（詳細は後述）。 施設は大分県が所有し、株式会社大宣が指定管理者として運営管理を行っている。 日本プロサッカーリーグ（Jリーグ）に加盟する大分トリニータがホームスタジアムとして使用している。 愛称は一般公募によって決まった「ビッグアイ」。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/OitaStadium1.JPG?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E5%A4%A7%E5%88%86%E3%82%B9%E3%83%9D%E3%83%BC%E3%83%84%E5%85%AC%E5%9C%92%E7%B7%8F%E5%90%88%E7%AB%B6%E6%8A%80%E5%A0%B4",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q482581"
+    },
+    {
+      "id": "Q1036874",
+      "name": "大洲城",
+      "name_en": "Ōzu Castle",
+      "architects": [
+        "宮上茂隆"
+      ],
+      "inception_year": 1331,
+      "latitude": 33.5094,
+      "longitude": 132.541,
+      "country": "日本",
+      "location": "大洲市",
+      "styles": [],
+      "summary": "大洲城（おおずじょう）は、四国の伊予国喜多郡大洲（現・愛媛県大洲市大洲）にあった日本の城。別名としては地蔵ヶ嶽城、比志城、大津城（大洲の旧称）などがある。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ozu-%20castle1.jpg?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E5%A4%A7%E6%B4%B2%E5%9F%8E",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1036874"
+    },
+    {
+      "id": "Q1092700",
+      "name": "大阪城ホール",
+      "name_en": "Osaka-jō Hall",
+      "architects": [
+        "日建設計"
+      ],
+      "inception_year": 1983,
+      "latitude": 34.689444,
+      "longitude": 135.529722,
+      "country": "日本",
+      "location": "大阪城",
+      "styles": [],
+      "summary": "大阪城ホール（おおさかじょうホール、英: Osaka-Jo Hall）は、大阪府大阪市中央区の大阪城公園内にある多目的アリーナの通称ならびに運営企業（株式会社大阪城ホール）の名称。 正式名称は大阪城国際文化スポーツホール（おおさかじょうこくさいぶんかスポーツホール）だが、通称の大阪城ホールが一般的な呼称となっている。略称は城ホール（じょうホール）、城ホ（じょうホ）。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Osaka-jo%20Hall%20in%20201408.JPG?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E5%A4%A7%E9%98%AA%E5%9F%8E%E3%83%9B%E3%83%BC%E3%83%AB",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1092700"
+    },
+    {
+      "id": "Q3070472",
+      "name": "大阪市長居球技場",
+      "name_en": "Yodoko Sakura Stadium",
+      "architects": [
+        "竹中工務店",
+        "IAO竹田設計"
+      ],
+      "inception_year": 1987,
+      "latitude": 34.615339,
+      "longitude": 135.516572,
+      "country": "日本",
+      "location": "長居公園",
+      "styles": [],
+      "summary": "長居球技場（ながいきゅうぎじょう）は、大阪府大阪市東住吉区の長居公園内にある球技場。施設は大阪市が所有し、日本プロサッカーリーグ（Jリーグ）・セレッソ大阪の関連団体である一般社団法人セレッソ大阪スポーツクラブが指定管理者として管理を行っている。 セレッソ大阪とジャパンラグビーリーグワン（リーグワン）に加盟するレッドハリケーンズ大阪がそれぞれホームスタジアムとしている。 大阪市北区に本社を置くヤンマーが命名権を取得し、2026年4月1日より「YANMAR HANASAKA STADIUM」（ヤンマーハナサカスタジアム、略称「ハナサカ」）の呼称を用いている（詳細は後述）。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kinchostadium1008081.JPG?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E9%95%B7%E5%B1%85%E7%90%83%E6%8A%80%E5%A0%B4",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q3070472"
+    },
+    {
+      "id": "Q1101096",
+      "name": "山王パークタワー",
+      "name_en": "Sanno Park Tower",
+      "architects": [
+        "三菱地所設計"
+      ],
+      "inception_year": 2000,
+      "latitude": 35.673056,
+      "longitude": 139.740278,
+      "country": "日本",
+      "location": "永田町",
+      "styles": [
+        "アール・ヌーヴォー建築"
+      ],
+      "summary": "山王パークタワー（さんのうパークタワー、Sanno Park Tower）は、東京都千代田区永田町二丁目にある超高層ビルディングである。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sanno-Park-Tower-03.jpg?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E5%B1%B1%E7%8E%8B%E3%83%91%E3%83%BC%E3%82%AF%E3%82%BF%E3%83%AF%E3%83%BC",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1101096"
+    },
+    {
+      "id": "Q1013445",
+      "name": "岡崎城",
+      "name_en": "Okazaki Castle",
+      "architects": [
+        "城戸久"
+      ],
+      "inception_year": 1455,
+      "latitude": 34.956389,
+      "longitude": 137.158889,
+      "country": "日本",
+      "location": "康生町",
+      "styles": [],
+      "summary": "岡崎城（おかざきじょう）は、三河国岡崎藩（現在の愛知県岡崎市康生町）にあった日本の城。徳川家康の生地である。別名、龍城。 戦国時代から安土桃山時代には松平氏の持ち城、江戸時代には岡崎藩の藩庁であった。岡崎城は当初、「岡竒城」と記された。また、『三河国名所図会』には、「岡崎は享禄（1528年（享禄元年） - 1531年（享禄4年））以来の名號にして、其以前は菅生郷なり、」と記載されている。 1959年（昭和34年）に天守が復興された。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Okazaki%20Castle%202023.jpg?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E5%B2%A1%E5%B4%8E%E5%9F%8E",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1013445"
+    },
+    {
+      "id": "Q2655425",
+      "name": "島根県立美術館",
+      "name_en": "Shimane Art Museum",
+      "architects": [
+        "菊竹清訓"
+      ],
+      "inception_year": 1999,
+      "latitude": 35.459465,
+      "longitude": 133.052495,
+      "country": "日本",
+      "location": "松江市",
+      "styles": [],
+      "summary": "島根県立美術館（しまねけんりつびじゅつかん）は、島根県松江市にある美術館。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Shimane%20Art%20Museum16s3.jpg?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E5%B3%B6%E6%A0%B9%E7%9C%8C%E7%AB%8B%E7%BE%8E%E8%A1%93%E9%A4%A8",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q2655425"
+    },
+    {
+      "id": "Q93425",
+      "name": "広島市現代美術館",
+      "name_en": "Hiroshima City Museum of Contemporary Art",
+      "architects": [
+        "黒川紀章"
+      ],
+      "inception_year": 1989,
+      "latitude": 34.38638,
+      "longitude": 132.473365,
+      "country": "日本",
+      "location": "南区",
+      "styles": [],
+      "summary": "広島市現代美術館（ひろしましげんだいびじゅつかん）は、広島県広島市南区にある美術館。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Hiroshima%20City%20Museum%20of%20Contemporary%20Art.jpg?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E5%BA%83%E5%B3%B6%E5%B8%82%E7%8F%BE%E4%BB%A3%E7%BE%8E%E8%A1%93%E9%A4%A8",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q93425"
+    },
+    {
+      "id": "Q82240",
+      "name": "広島空港",
+      "name_en": "Hiroshima Airport",
+      "architects": [
+        "松田平田設計"
+      ],
+      "inception_year": 1993,
+      "latitude": 34.436111,
+      "longitude": 132.919444,
+      "country": "日本",
+      "location": "三原市",
+      "styles": [],
+      "summary": "広島空港（ひろしまくうこう、英: Hiroshima Airport）は、広島県三原市本郷町にある空港。空港法では国管理空港に区分されている。運営は2021年4月からコンセッション方式で民間に委託された。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Hiroshima%20airport%20japan.jpg?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E5%BA%83%E5%B3%B6%E7%A9%BA%E6%B8%AF",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q82240"
+    },
+    {
+      "id": "Q2269167",
+      "name": "所沢市民文化センター ミューズ",
+      "name_en": "Tokorozawa Civic Cultural Centre Muse",
+      "architects": [
+        "石本建築事務所"
+      ],
+      "inception_year": 1993,
+      "latitude": 35.8006,
+      "longitude": 139.473,
+      "country": "日本",
+      "location": "並木",
+      "styles": [],
+      "summary": "所沢市民文化センター ミューズ（ところざわしみんぶんかセンター ミューズ）は、埼玉県所沢市並木に所在する、コンサートホールなど複数のホール等から成る所沢市立の複合文化施設。 「所沢ミューズ」「ミューズ」「所沢MUSE」「MUSE」などと略称されることもある。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tokorozawa%20Civic%20Cultural%20Centre%20MUSE%2020090815.jpg?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E6%89%80%E6%B2%A2%E5%B8%82%E6%B0%91%E6%96%87%E5%8C%96%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC_%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%BA",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q2269167"
+    },
+    {
+      "id": "Q1041232",
+      "name": "所沢航空発祥記念館",
+      "name_en": "Tokorozawa Aviation Museum",
+      "architects": [
+        "日建設計"
+      ],
+      "inception_year": 1993,
+      "latitude": 35.7989,
+      "longitude": 139.472,
+      "country": "日本",
+      "location": "並木",
+      "styles": [],
+      "summary": "所沢航空発祥記念館（ところざわこうくうはっしょうきねんかん）は、埼玉県所沢市の所沢航空記念公園の敷地内にある航空をテーマとした埼玉県立の博物館。公園のシンボル的存在で1993年に開館した施設。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tokorozawa%20Aviation%20Museum%20in%20Koku-koen%20park%20060910.jpg?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E6%89%80%E6%B2%A2%E8%88%AA%E7%A9%BA%E7%99%BA%E7%A5%A5%E8%A8%98%E5%BF%B5%E9%A4%A8",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1041232"
+    },
+    {
+      "id": "Q1134387",
+      "name": "新丸の内ビルディング",
+      "name_en": "Shin-Marunouchi Building",
+      "architects": [
+        "マイケル・ホプキンズ"
+      ],
+      "inception_year": 2007,
+      "latitude": 35.68255,
+      "longitude": 139.764373,
+      "country": "日本",
+      "location": "丸の内",
+      "styles": [],
+      "summary": "新丸の内ビルディング（しんまるのうちビルディング）は、東京都千代田区丸の内一丁目に所在する超高層ビルである。三菱地所のオフィスビルで、地下1階〜7階は商業施設となっている。略称は新丸ビル。 2007年（平成19年）4月19日に竣工、4月27日に商業施設フロアがオープンした。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Shin%20Marunouchi%20Bldg.jpg?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E6%96%B0%E4%B8%B8%E3%81%AE%E5%86%85%E3%83%93%E3%83%AB%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1134387"
+    },
+    {
+      "id": "Q1134395",
+      "name": "新宿センタービル",
+      "name_en": "Shinjuku Center Building",
+      "architects": [
+        "大成建設"
+      ],
+      "inception_year": 1979,
+      "latitude": 35.691667,
+      "longitude": 139.695556,
+      "country": "日本",
+      "location": "西新宿",
+      "styles": [],
+      "summary": "新宿センタービル（しんじゅくセンタービル）は、東京都新宿区西新宿の新宿新都心の一角にある超高層ビル。スーパーゼネコンの一角である大成建設の本社ビルである。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Shinjuku-Center-Building-01.jpg?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E6%96%B0%E5%AE%BF%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%93%E3%83%AB",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1134395"
+    },
+    {
+      "id": "Q2413330",
+      "name": "新宿三井ビルディング",
+      "name_en": "Shinjuku Mitsui Building",
+      "architects": [
+        "日本設計"
+      ],
+      "inception_year": 1974,
+      "latitude": 35.691898,
+      "longitude": 139.693903,
+      "country": "日本",
+      "location": "西新宿",
+      "styles": [],
+      "summary": "新宿三井ビルディング（しんじゅくみついビルディング）は、東京都新宿区西新宿の新宿新都心の一角にある超高層ビル。通称は新宿三井ビル、あるいは単に三井ビルと呼ばれることもある。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Shinjuku%20Mitsui%20Building%202009%2002.jpg?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E6%96%B0%E5%AE%BF%E4%B8%89%E4%BA%95%E3%83%93%E3%83%AB%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q2413330"
+    },
+    {
+      "id": "Q84029",
+      "name": "日本二十六聖人記念館",
+      "name_en": "Twenty-Six Martyrs Museum and Monument",
+      "architects": [
+        "今井兼次"
+      ],
+      "inception_year": 1962,
+      "latitude": 32.754722,
+      "longitude": 129.871667,
+      "country": "日本",
+      "location": "長崎市",
+      "styles": [],
+      "summary": "日本二十六聖人記念館（にほんにじゅうろくせいじんきねんかん）は、長崎県長崎市にある、日本二十六聖人の顕彰を目的としてカトリック教会によって設立された博物館。長崎県史跡「西坂の丘」のある西坂公園に隣接する。 設計は今井兼次で鉄筋コンクリート製の3階建て。日本二十六聖人の列聖100周年にあたる1962年に開館した。 本項目では、日本二十六聖人記念館と一体の施設である日本二十六聖人記念聖堂、日本二十六聖人記念碑（それぞれ「記念館」「記念聖堂」「記念碑」と略称）についても述べる。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/26%20martyrs%20museum.jpg?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E4%BA%8C%E5%8D%81%E5%85%AD%E8%81%96%E4%BA%BA%E8%A8%98%E5%BF%B5%E9%A4%A8",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q84029"
+    },
+    {
+      "id": "Q3082256",
+      "name": "旧古河庭園",
+      "name_en": "Kyu-Furukawa Gardens",
+      "architects": [
+        "ジョサイア・コンドル"
+      ],
+      "inception_year": 1910,
+      "latitude": 35.742972,
+      "longitude": 139.746694,
+      "country": "日本",
+      "location": "西ケ原",
+      "styles": [],
+      "summary": "旧古河庭園（きゅうふるかわていえん）は、東京都北区西ケ原にある都立庭園である。1919年（大正8年）に古河財閥（古河グループ）の古河虎之助男爵の邸宅として現在の形（洋館、西洋庭園、日本庭園）に整えられた。現在は国有財産であり、東京都が借り受けて一般公開している。国の名勝に指定されている。東京のバラの名所として親しまれている。 昭和31年（1956年）4月30日に都立旧古河庭園として開園。面積は30,780.86m2（2014年10月1日現在）。公園種別は特殊公園（歴史）。2013年の年間利用者総数は237,257人。昭和57年（1982年）8月、東京都名勝指定。平成18年（2006年）1月、「旧古河氏庭園」として国の名勝に指定。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kyu-Furukawa%20Tei%20%28House%292.jpg?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E6%97%A7%E5%8F%A4%E6%B2%B3%E5%BA%AD%E5%9C%92",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q3082256"
+    },
+    {
+      "id": "Q3023897",
+      "name": "明治生命館",
+      "name_en": "Meiji Seimei Kan",
+      "architects": [
+        "岡田信一郎"
+      ],
+      "inception_year": 1934,
+      "latitude": 35.678964,
+      "longitude": 139.761469,
+      "country": "日本",
+      "location": "丸の内",
+      "styles": [
+        "新古典主義建築"
+      ],
+      "summary": "明治生命館（めいじせいめいかん）は、東京都千代田区丸の内二丁目にある建築物である。設計は岡田信一郎・捷五郎（兄弟）、構造設計は内藤多仲、施工は竹中工務店が手掛けた。重要文化財には「明治生命保険相互会社本社本館」として指定されている。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Meiji%20Yasuda%20Life%20Insurance%20Company%20Head%20Office%202009.jpg?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E6%98%8E%E6%B2%BB%E7%94%9F%E5%91%BD%E9%A4%A8",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q3023897"
+    },
+    {
+      "id": "Q1140619",
+      "name": "札幌市時計台",
+      "name_en": "Sapporo Clock Tower",
+      "architects": [
+        "開拓使"
+      ],
+      "inception_year": 1878,
+      "latitude": 43.062602,
+      "longitude": 141.353681,
+      "country": "日本",
+      "location": "北○条西",
+      "styles": [],
+      "summary": "札幌市時計台（さっぽろしとけいだい）は、北海道札幌市中央区北1条西2丁目にある歴史的建造物である。重要文化財（1970年6月17日指定）。 正式名称を「旧札幌農学校演武場」（きゅう-さっぽろのうがっこう-えんぶじょう）と称する。現在の通称は「札幌時計台」、もしくは単に「時計台」と呼ばれ、多くの観光客が訪れる名所になった。三角屋根の上に大時計を載せた特徴的な外観の建築物であり、時計台としては日本最古である。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/20200119%20Sapporo%20Clock%20Tower.jpg?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E6%9C%AD%E5%B9%8C%E5%B8%82%E6%99%82%E8%A8%88%E5%8F%B0",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1140619"
+    },
+    {
+      "id": "Q111973",
+      "name": "東京都庁舎",
+      "name_en": "Tokyo Metropolitan Government Building",
+      "architects": [
+        "丹下健三"
+      ],
+      "inception_year": 1991,
+      "latitude": 35.68951,
+      "longitude": 139.69171,
+      "country": "日本",
+      "location": "西新宿",
+      "styles": [
+        "ポストモダン建築"
+      ],
+      "summary": "東京都庁舎（とうきょうとちょうしゃ、英: Tokyo Metropolitan Government Building）は、東京都新宿区西新宿に所在する東京都庁の庁舎である。第一本庁舎、第二本庁舎、東京都議会議事堂から構成されている。 現在の東京国際フォーラムにあった旧丸の内庁舎については後述する。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tokyo%20Metropolitan%20Government%20Building%202024.jpg?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%BA%81%E8%88%8E",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q111973"
+    },
+    {
+      "id": "Q2655386",
+      "name": "栃木県立美術館",
+      "name_en": "Tochigi Prefectural Museum of Fine Arts",
+      "architects": [
+        "川崎清"
+      ],
+      "inception_year": null,
+      "latitude": 36.5597,
+      "longitude": 139.861,
+      "country": "日本",
+      "location": "宇都宮市",
+      "styles": [],
+      "summary": "栃木県立美術館（とちぎけんりつびじゅつかん 英表記:Tochigi Prefectural Museum of Fine Arts）は栃木県宇都宮市桜四丁目にある美術館である。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tochigi%20Prefectural%20Museum%20of%20Fine%20Arts%202020%201.jpg?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E6%A0%83%E6%9C%A8%E7%9C%8C%E7%AB%8B%E7%BE%8E%E8%A1%93%E9%A4%A8",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q2655386"
+    },
+    {
+      "id": "Q116601",
+      "name": "横浜国際総合競技場",
+      "name_en": "International Stadium Yokohama",
+      "architects": [
+        "松田平田設計",
+        "東畑建築事務所"
+      ],
+      "inception_year": 1994,
+      "latitude": 35.510044,
+      "longitude": 139.606247,
+      "country": "日本",
+      "location": "小机町",
+      "styles": [],
+      "summary": "横浜国際総合競技場（よこはまこくさいそうごうきょうぎじょう、英: International Stadium Yokohama）は、神奈川県横浜市港北区の新横浜公園内にある陸上競技場兼球技場。施設は横浜市が所有し、横浜市スポーツ協会・横浜マリノス（横浜F・マリノス運営会社）・管理JV（ハリマビステム・東京ビジネスサービス・シンテイ警備・西田装美・協栄）共同事業体が指定管理者として運営管理を行っている。 横浜市西区に本社を置き、横浜F・マリノスのトップパートナーでもある日産自動車が命名権を取得しており、2005年（平成17年）3月1日より「日産スタジアム」（にっさんスタジアム、略称「日産ス」）の呼称を使用している（詳細は後述）。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Nissan%20International%20Stadium%20Yokohama.jpg?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E6%A8%AA%E6%B5%9C%E5%9B%BD%E9%9A%9B%E7%B7%8F%E5%90%88%E7%AB%B6%E6%8A%80%E5%A0%B4",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q116601"
+    },
+    {
+      "id": "Q1134566",
+      "name": "汐留シティセンター",
+      "name_en": "Shiodome City Center",
+      "architects": [
+        "ケヴィン・ローチ"
+      ],
+      "inception_year": 2003,
+      "latitude": 35.665351,
+      "longitude": 139.76098,
+      "country": "日本",
+      "location": "東新橋",
+      "styles": [],
+      "summary": "汐留シティセンター（しおどめシティセンター）は、東京都港区東新橋一丁目（通称・汐留）にある超高層オフィスビルである。 三井不動産とシンガポール政府投資公社（GIC）の子会社アルダニー・インベストメンツ・ピーティー・リミテッドが保有する。オフィステナントには完成前に90%が埋まるほどの人気を博した。2003年度グッドデザイン賞受賞。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Shiodome%20City%20Center%2023.jpg?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E6%B1%90%E7%95%99%E3%82%B7%E3%83%86%E3%82%A3%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1134566"
+    },
+    {
+      "id": "Q1014298",
+      "name": "玉川上水",
+      "name_en": "Tamagawa Aqueduct",
+      "architects": [
+        "安松金右衛門"
+      ],
+      "inception_year": 1653,
+      "latitude": 35.680833,
+      "longitude": 139.603889,
+      "country": "日本",
+      "location": "東京都",
+      "styles": [],
+      "summary": "玉川上水（たまがわじょうすい）は、江戸市中への飲料水が流れていた上水道。江戸の六上水の一つ。 江戸時代前期の1653年（承応2年）に多摩川の羽村から四谷までの高低差92.3メートルの間に全長42.74キロメートルが築かれた。取水口から送水先までは全て現代の東京都内にあり、一部区間は現在でも東京都水道局の現役の水道施設として活用されている。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/TamagawaJosui3810.jpg?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E7%8E%89%E5%B7%9D%E4%B8%8A%E6%B0%B4",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1014298"
+    },
+    {
+      "id": "Q3076188",
+      "name": "皇居三の丸尚蔵館",
+      "name_en": "Museum of the Imperial Collections",
+      "architects": [
+        "日建設計"
+      ],
+      "inception_year": 1993,
+      "latitude": 35.686302,
+      "longitude": 139.759247,
+      "country": "日本",
+      "location": "千代田",
+      "styles": [],
+      "summary": "皇居三の丸尚蔵館（こうきょさんのまるしょうぞうかん、英: Museum of the Imperial Collections）は、東京都千代田区千代田の皇居東御苑内にある、独立行政法人国立文化財機構が運営する博物館施設。 昭和天皇崩御後の1989年（平成元年）6月に遺族の明仁と香淳皇后から寄贈され国庫に帰属した美術品を保存、研究、公開するための施設として、1992年（平成4年）9月に宮内庁が管理運営する博物館施設「三の丸尚蔵館」として皇居東御苑内に建設され、1993年（平成5年）11月3日に開館した。開館以後も皇族からの寄贈などにより収蔵品が度々追加されており、現在の収蔵点数はおよそ9,800点。皇室に事件報告で寄せられたり、巡幸の際にとられた等の御手許写真を中心とした写真約9千点も収蔵されていて、合わせて収蔵品約2万点と称されることも多い。 2019年（平成31年/令和元年）度から収…",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sannomaru%20Shozokan%20190928a.jpg?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E7%9A%87%E5%B1%85%E4%B8%89%E3%81%AE%E4%B8%B8%E5%B0%9A%E8%94%B5%E9%A4%A8",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q3076188"
+    },
+    {
+      "id": "Q3073273",
+      "name": "福岡市美術館",
+      "name_en": "Fukuoka Art Museum",
+      "architects": [
+        "前川國男"
+      ],
+      "inception_year": 1979,
+      "latitude": 33.58383,
+      "longitude": 130.37951,
+      "country": "日本",
+      "location": "大濠公園",
+      "styles": [],
+      "summary": "福岡市美術館（ふくおかしびじゅつかん）は、福岡県福岡市中央区にある市立の美術館。大濠公園の敷地内にある。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Fukuoka%20art%20museum.JPG?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E7%A6%8F%E5%B2%A1%E5%B8%82%E7%BE%8E%E8%A1%93%E9%A4%A8",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q3073273"
+    },
+    {
+      "id": "Q114295",
+      "name": "福島第一原子力発電所",
+      "name_en": "Fukushima Daiichi Nuclear Power Plant",
+      "architects": [
+        "エバスコ"
+      ],
+      "inception_year": 1966,
+      "latitude": 37.421389,
+      "longitude": 141.0325,
+      "country": "日本",
+      "location": "双葉町",
+      "styles": [],
+      "summary": "福島第一原子力発電所（ふくしまだいいちげんしりょくはつでんしょ、英称：Fukushima Daiichi Nuclear Power Station）は、福島県双葉郡大熊町・双葉町に立地した、東京電力の廃止された原子力発電所である。略称は福島第一原発（ふくしまだいいちげんぱつ）、1F（いちエフ）。 1971年3月に1号機の運転が開始され、以降1979年までに6号機までの6つの原子炉が順次運転を開始した。2011年（平成23年）3月11日、1 - 4号機において東北地方太平洋沖地震（東日本大震災）の津波に起因する炉心溶融や建屋爆発事故が連続発生し、INESレベル7に分類される重大事故が発生した。 これを受け、事故を起こした1 - 4号機が翌年4月に廃止、定期点検中で比較的被害も少なかった5・6号機も再稼働することなく2014年1月に廃止された。現在は全ての原子炉において廃炉作業が続けられて…",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Fukushima%201%20Nuclear%20Power%20Plant%2002.jpg?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E7%A6%8F%E5%B3%B6%E7%AC%AC%E4%B8%80%E5%8E%9F%E5%AD%90%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q114295"
+    },
+    {
+      "id": "Q3011415",
+      "name": "第一生命日比谷ファースト",
+      "name_en": "DN Tower 21",
+      "architects": [
+        "ケヴィン・ローチ"
+      ],
+      "inception_year": 1993,
+      "latitude": 35.675833,
+      "longitude": 139.760833,
+      "country": "日本",
+      "location": "有楽町",
+      "styles": [],
+      "summary": "第一生命日比谷ファースト（旧名称: DNタワー21）は、東京都千代田区有楽町一丁目13番1号にある21階建てのオフィスビルである。東京都選定歴史的建造物に選定されている。 第一ライフグループやその子会社の第一生命保険の本社ビルである。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/DN-Tower-02.jpg?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E7%AC%AC%E4%B8%80%E7%94%9F%E5%91%BD%E6%97%A5%E6%AF%94%E8%B0%B7%E3%83%95%E3%82%A1%E3%83%BC%E3%82%B9%E3%83%88",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q3011415"
+    },
+    {
+      "id": "Q1134422",
+      "name": "箱根 彫刻の森美術館",
+      "name_en": "Hakone Open-Air Museum",
+      "architects": [
+        "井上武吉"
+      ],
+      "inception_year": 1968,
+      "latitude": 35.244719,
+      "longitude": 139.051506,
+      "country": "日本",
+      "location": "二ノ平",
+      "styles": [],
+      "summary": "箱根 彫刻の森美術館（はこね ちょうこくのもりびじゅつかん、英語表記：THE HAKONE OPEN-AIR MUSEUM）は、神奈川県足柄下郡箱根町二ノ平および木賀にある、野外彫刻を中心とした美術館である。特定公益増進法人である公益財団法人彫刻の森芸術文化財団とフジサンケイグループが、姉妹施設の美ヶ原高原美術館とともに運営している。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Hakone5.jpg?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E7%AE%B1%E6%A0%B9_%E5%BD%AB%E5%88%BB%E3%81%AE%E6%A3%AE%E7%BE%8E%E8%A1%93%E9%A4%A8",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1134422"
+    },
+    {
+      "id": "Q2392634",
+      "name": "芦屋市谷崎潤一郎記念館",
+      "name_en": "Tanizaki Jun'ichirō Memorial Museum of Literature, Ashiya",
+      "architects": [
+        "富家宏泰"
+      ],
+      "inception_year": 1988,
+      "latitude": 34.722233,
+      "longitude": 135.311173,
+      "country": "日本",
+      "location": "芦屋市",
+      "styles": [],
+      "summary": "芦屋市谷崎潤一郎記念館（あしやしたにざきじゅんいちろうきねんかん）は、兵庫県芦屋市にある文学館。小説家谷崎潤一郎に関する資料の保存と公開、およびその業績の顕彰を目的に1988年に開館した。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ashiya%20Tanizaki%20Junichiro%20Memorial%20Museum01s3200.jpg?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E8%8A%A6%E5%B1%8B%E5%B8%82%E8%B0%B7%E5%B4%8E%E6%BD%A4%E4%B8%80%E9%83%8E%E8%A8%98%E5%BF%B5%E9%A4%A8",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q2392634"
+    },
+    {
+      "id": "Q1076070",
+      "name": "表参道ヒルズ",
+      "name_en": "Omotesando Hills",
+      "architects": [
+        "安藤忠雄"
+      ],
+      "inception_year": 2006,
+      "latitude": 35.66725,
+      "longitude": 139.70874,
+      "country": "日本",
+      "location": "神宮前",
+      "styles": [],
+      "summary": "表参道ヒルズ（おもてさんどうヒルズ、Omotesando Hills）は、東京都渋谷区神宮前（表参道）にあり、商業施設、住宅施設、及び駐車場からなる森ビルの複合商業施設。同地に存在した同潤会青山アパート（渋谷アパート）の再開発プロジェクト（第1種市街地再開発事業）として、2006年に開業した。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Omotesando%20Hills%202012.JPG?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E8%A1%A8%E5%8F%82%E9%81%93%E3%83%92%E3%83%AB%E3%82%BA",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1076070"
+    },
+    {
+      "id": "Q2379884",
+      "name": "豊島美術館",
+      "name_en": "Teshima Art Museum",
+      "architects": [
+        "西沢立衛"
+      ],
+      "inception_year": 2010,
+      "latitude": 34.489845,
+      "longitude": 134.090313,
+      "country": "日本",
+      "location": "土庄町",
+      "styles": [],
+      "summary": "豊島美術館（てしまびじゅつかん、Teshima Art Museum）は、香川県小豆郡土庄町の豊島にある美術館である。内藤礼と西沢立衛の協働により構想され、2010年10月17日に開館した。ベネッセアートサイト直島に含まれる施設の一つである。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Teshima%20Museum%20Ryue%20Nishizawa%20Rei%20Naito%201.JPG?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E8%B1%8A%E5%B3%B6%E7%BE%8E%E8%A1%93%E9%A4%A8",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q2379884"
+    },
+    {
+      "id": "Q3077059",
+      "name": "通潤橋",
+      "name_en": "Tsūjun Bridge",
+      "architects": [
+        "布田保之助"
+      ],
+      "inception_year": 1854,
+      "latitude": 32.681667,
+      "longitude": 130.993611,
+      "country": "日本",
+      "location": "山都町",
+      "styles": [],
+      "summary": "通潤橋（つうじゅんきょう）は、熊本県上益城郡山都町（やまとちょう）にある石造単アーチ橋。1960年（昭和35年）重要文化財に指定され、2023年（令和5年）9月25日、橋などの土木構造物としては全国初の国宝に指定されている。 江戸時代の嘉永7年（1854年）に阿蘇の外輪山の南側の五老ヶ滝川（緑川水系）の谷に架けられた水路橋で、水利に恵まれなかった白糸台地へ通水するための通潤用水上井手（うわいで）水路の通水管が通っている。完成当時は吹上台目鑑橋と呼ばれていたが、肥後藩の藩校時習館の教導師であった真野源之助により易経（易損卦程伝）の一節、 から 採択し、通潤橋と命名された。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tsujyunkyo.jpg?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E9%80%9A%E6%BD%A4%E6%A9%8B",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q3077059"
+    },
+    {
+      "id": "Q73613",
+      "name": "長崎歴史文化博物館",
+      "name_en": "Nagasaki Museum of History and Culture",
+      "architects": [
+        "黒川紀章"
+      ],
+      "inception_year": 2005,
+      "latitude": 32.752813,
+      "longitude": 129.879557,
+      "country": "日本",
+      "location": "長崎市",
+      "styles": [],
+      "summary": "長崎歴史文化博物館（ながさきれきしぶんかはくぶつかん、Nagasaki Museum of History and Culture）は、長崎県長崎市立山にある長崎県立および長崎市立の博物館である。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Nagasaki%20Museum%20of%20History%20and%20Culture%20ac%20%281%29.jpg?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E9%95%B7%E5%B4%8E%E6%AD%B4%E5%8F%B2%E6%96%87%E5%8C%96%E5%8D%9A%E7%89%A9%E9%A4%A8",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q73613"
+    },
+    {
+      "id": "Q1086088",
+      "name": "長良川国際会議場",
+      "name_en": "Nagaragawa Convention Center",
+      "architects": [
+        "安藤忠雄"
+      ],
+      "inception_year": 1995,
+      "latitude": 35.44121,
+      "longitude": 136.768558,
+      "country": "日本",
+      "location": "岐阜市",
+      "styles": [
+        "モダニズム建築"
+      ],
+      "summary": "長良川国際会議場（ながらがわこくさいかいぎじょう、Nagaragawa Convention Center）は岐阜県岐阜市にある国際会議場兼多目的ホール。岐阜市の国際コンベンション都市づくりの拠点として、国内外からのイベント･コンベンションを誘致している。トリニティぎふ（一般財団法人岐阜市公共ホール管理財団・株式会社総合舞台はぐるま・株式会社コングレの共同事業体）が指定管理者として管理運営を行っている。学校跡地に建設された。杮落しは1995年9月1日。設計者は安藤忠雄で、施設内の国際会議室にあたる部分の外観が卵形の特徴的な建物である。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Nagaragawa%20Convention%20Center%201.JPG?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E9%95%B7%E8%89%AF%E5%B7%9D%E5%9B%BD%E9%9A%9B%E4%BC%9A%E8%AD%B0%E5%A0%B4",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1086088"
+    },
+    {
+      "id": "Q981819",
+      "name": "長野オリンピックスタジアム",
+      "name_en": "Nagano Olympic Stadium",
+      "architects": [
+        "類グループ"
+      ],
+      "inception_year": 1998,
+      "latitude": 36.579722,
+      "longitude": 138.165556,
+      "country": "日本",
+      "location": "長野市",
+      "styles": [],
+      "summary": "長野オリンピックスタジアム（ながのオリンピックスタジアム）は、長野県長野市篠ノ井東福寺の南長野運動公園内にある野球場。正式名称は南長野運動公園野球場（みなみながのうんどうこうえんやきゅうじょう）。施設は類設計室が設計、長野市が所有し、南長野スポーツマネジメント共同事業体（構成団体：シンコースポーツ株式会社、株式会社長野県民球団、株式会社長野パルセイロ・アスレチッククラブ、株式会社NTTファシリティーズ）が指定管理者として運営管理を行っている。 スタンドの躯体はサクラの花をモチーフにデザインされており、内野2階スタンドが花びらを、6基の照明塔が花弁を模している。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Nagano%20Olympic%20Stadium.jpg?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E9%95%B7%E9%87%8E%E3%82%AA%E3%83%AA%E3%83%B3%E3%83%94%E3%83%83%E3%82%AF%E3%82%B9%E3%82%BF%E3%82%B8%E3%82%A2%E3%83%A0",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q981819"
+    },
+    {
+      "id": "Q2496737",
+      "name": "香美市立やなせたかし記念館",
+      "name_en": "Yanase Takashi Memorial Hall",
+      "architects": [
+        "古谷誠章"
+      ],
+      "inception_year": 1996,
+      "latitude": 33.647694,
+      "longitude": 133.78375,
+      "country": "日本",
+      "location": "香美市",
+      "styles": [],
+      "summary": "香美市立やなせたかし記念館（かみしりつ やなせたかしきねんかん）は、高知県香美市（旧香北町）に位置する漫画家・絵本作家やなせたかしの美術館。「アンパンマンミュージアム」や「詩とメルヘン絵本館」などから構成される複合施設である。",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kami%20Kochi%20Yanase%20Takashi%20Memorial%20Hall.jpg?width=800",
+      "wikipedia_url": "https://ja.wikipedia.org/wiki/%E9%A6%99%E7%BE%8E%E5%B8%82%E7%AB%8B%E3%82%84%E3%81%AA%E3%81%9B%E3%81%9F%E3%81%8B%E3%81%97%E8%A8%98%E5%BF%B5%E9%A4%A8",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q2496737"
+    }
+  ]
+}
