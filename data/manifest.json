@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "data_version": "20261211-043928",
-  "generated_at": "2026-12-11T04:39:28Z",
+  "data_version": "20261211-053910",
+  "generated_at": "2026-12-11T05:39:10Z",
   "preset": "japan",
-  "count": 49,
+  "count": 194,
   "data_file": "buildings.json",
-  "sha256": "af53ea22ad75fb01b48c5dd6383d92e1d87e374197b13f453f97ae60df0d3b6a"
+  "sha256": "40a8f109b1b81d3624d992756ac612aede6fbd7809e5f153d831ccf61fe07a45"
 }

@@ -84,8 +84,15 @@ class MainScreenViewModel(
       )
     }
 
+  private val allBuildingsState: StateFlow<List<Building>> =
+    repository.buildings.stateIn(
+      scope = viewModelScope,
+      started = SharingStarted.Eagerly,
+      initialValue = emptyList(),
+    )
+
   val uiState: StateFlow<MainUiState> =
-    combine(repository.buildings, repository.syncMetadata, uiFlags) { allBuildings, meta, flags ->
+    combine(allBuildingsState, repository.syncMetadata, uiFlags) { allBuildings, meta, flags ->
         val filtered = filterBuildings(allBuildings, flags.query)
         MainUiState(
           isLoading = flags.loading,
@@ -119,6 +126,19 @@ class MainScreenViewModel(
 
   fun onSearchQueryChange(query: String) {
     searchQuery.value = query
+  }
+
+  fun searchByTerm(term: String) {
+    val trimmed = term.trim()
+    if (trimmed.isEmpty()) return
+    searchQuery.value = trimmed
+    selectedBuilding.value = null
+    if (viewMode.value == ViewMode.MAP) {
+      val matching = filterBuildings(allBuildingsState.value, trimmed)
+      if (matching.isNotEmpty()) {
+        _cameraCommands.tryEmit(CameraCommand.FitBuildings(matching))
+      }
+    }
   }
 
   fun onViewModeChange(mode: ViewMode) {
@@ -170,16 +190,23 @@ class MainScreenViewModel(
   }
 
   private fun filterBuildings(buildings: List<Building>, query: String): List<Building> {
-    val q = query.trim().lowercase()
-    if (q.isEmpty()) return buildings
+    val tokens = query.trim().lowercase().split(Regex("\\s+")).filter { it.isNotEmpty() }
+    if (tokens.isEmpty()) return buildings
     return buildings.filter { b ->
-      b.name.lowercase().contains(q) ||
-        (b.nameEn?.lowercase()?.contains(q) == true) ||
-        b.architects.any { it.lowercase().contains(q) } ||
-        (b.location?.lowercase()?.contains(q) == true) ||
-        (b.country?.lowercase()?.contains(q) == true) ||
-        b.styles.any { it.lowercase().contains(q) }
+      tokens.all { token -> matchesToken(b, token) }
     }
+  }
+
+  private fun matchesToken(b: Building, token: String): Boolean {
+    return b.name.lowercase().contains(token) ||
+      (b.nameEn?.lowercase()?.contains(token) == true) ||
+      b.architects.any { it.lowercase().contains(token) } ||
+      (b.prefecture?.lowercase()?.contains(token) == true) ||
+      (b.municipality?.lowercase()?.contains(token) == true) ||
+      (b.location?.lowercase()?.contains(token) == true) ||
+      (b.country?.lowercase()?.contains(token) == true) ||
+      b.styles.any { it.lowercase().contains(token) } ||
+      (b.inceptionYear?.toString()?.contains(token) == true)
   }
 
   class Factory(

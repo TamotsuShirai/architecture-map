@@ -5,6 +5,7 @@ import com.shiraitamotsu.architecturemap.data.Building
 import com.shiraitamotsu.architecturemap.data.SyncMetadata
 import com.shiraitamotsu.architecturemap.data.SyncResult
 import junit.framework.TestCase.assertEquals
+import junit.framework.TestCase.assertNull
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -34,16 +35,25 @@ class MainScreenViewModelTest {
   }
 
   @Test
-  fun searchQuery_filtersByNameAndArchitect() = runTest {
+  fun searchQuery_filtersByPrefectureMunicipalityAndArchitect() = runTest {
     val repo = FakeArchitectureRepository()
     val viewModel = MainScreenViewModel(repo)
     val job = backgroundScope.launch(testDispatcher) { viewModel.uiState.collect() }
 
     assertEquals(2, viewModel.uiState.value.buildings.size)
 
-    viewModel.onSearchQueryChange("伊東豊雄")
+    viewModel.onSearchQueryChange("宮城県")
     assertEquals(1, viewModel.uiState.value.buildings.size)
     assertEquals("せんだいメディアテーク", viewModel.uiState.value.buildings.first().name)
+
+    viewModel.onSearchQueryChange("中央区")
+    assertEquals(1, viewModel.uiState.value.buildings.size)
+    assertEquals("国立文楽劇場", viewModel.uiState.value.buildings.first().name)
+
+    viewModel.searchByTerm("ブルータリズム")
+    assertEquals("ブルータリズム", viewModel.uiState.value.searchQuery)
+    assertNull(viewModel.uiState.value.selectedBuilding)
+    assertEquals(1, viewModel.uiState.value.buildings.size)
 
     job.cancel()
   }
@@ -72,6 +82,9 @@ private class FakeArchitectureRepository : ArchitectureRepository {
         inceptionYear = 2001,
         latitude = 38.265556,
         longitude = 140.865556,
+        prefecture = "宮城県",
+        municipality = "仙台市青葉区",
+        location = "宮城県仙台市青葉区",
       ),
       Building(
         id = "Q1138857",
@@ -80,6 +93,10 @@ private class FakeArchitectureRepository : ArchitectureRepository {
         inceptionYear = 1984,
         latitude = 34.6675,
         longitude = 135.508611,
+        prefecture = "大阪府",
+        municipality = "大阪市中央区",
+        location = "大阪府大阪市中央区",
+        styles = listOf("ブルータリズム"),
       ),
     )
 
@@ -105,6 +122,9 @@ private class FakeArchitectureRepository : ArchitectureRepository {
           inceptionYear = 1960,
           latitude = 35.612195,
           longitude = 139.635294,
+          prefecture = "東京都",
+          municipality = "世田谷区",
+          location = "東京都世田谷区",
         )
     _buildings.value = updated
     _syncMetadata.value =

@@ -8,7 +8,7 @@ import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
 private const val DB_NAME = "architecture_map.db"
-private const val DB_VERSION = 1
+private const val DB_VERSION = 2
 
 class ArchitectureDbHelper(
   context: Context,
@@ -27,10 +27,11 @@ class ArchitectureDbHelper(
         latitude REAL NOT NULL,
         longitude REAL NOT NULL,
         country TEXT,
+        prefecture TEXT,
+        municipality TEXT,
         location TEXT,
         styles_json TEXT NOT NULL,
         summary TEXT,
-        image_url TEXT,
         wikipedia_url TEXT,
         wikidata_url TEXT
       )
@@ -50,6 +51,7 @@ class ArchitectureDbHelper(
       """.trimIndent()
     )
     db.execSQL("CREATE INDEX idx_buildings_name ON buildings(name)")
+    db.execSQL("CREATE INDEX idx_buildings_prefecture ON buildings(prefecture)")
   }
 
   override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
@@ -69,7 +71,7 @@ class ArchitectureDbHelper(
     val sql =
       """
       SELECT id, name, name_en, architects_json, inception_year, latitude, longitude,
-             country, location, styles_json, summary, image_url, wikipedia_url, wikidata_url
+             country, prefecture, municipality, location, styles_json, summary, wikipedia_url, wikidata_url
       FROM buildings
       ORDER BY name ASC, id ASC
       """.trimIndent()
@@ -77,7 +79,7 @@ class ArchitectureDbHelper(
     readableDatabase.rawQuery(sql, null).use { cursor ->
       while (cursor.moveToNext()) {
         val architectsJson = cursor.getString(3)
-        val stylesJson = cursor.getString(9)
+        val stylesJson = cursor.getString(11)
         result.add(
           Building(
             id = cursor.getString(0),
@@ -88,12 +90,13 @@ class ArchitectureDbHelper(
             latitude = cursor.getDouble(5),
             longitude = cursor.getDouble(6),
             country = cursor.getStringOrNull(7),
-            location = cursor.getStringOrNull(8),
+            prefecture = cursor.getStringOrNull(8),
+            municipality = cursor.getStringOrNull(9),
+            location = cursor.getStringOrNull(10),
             styles = json.decodeFromString(stylesJson),
-            summary = cursor.getStringOrNull(10),
-            imageUrl = cursor.getStringOrNull(11),
-            wikipediaUrl = cursor.getStringOrNull(12),
-            wikidataUrl = cursor.getStringOrNull(13),
+            summary = cursor.getStringOrNull(12),
+            wikipediaUrl = cursor.getStringOrNull(13),
+            wikidataUrl = cursor.getStringOrNull(14),
           )
         )
       }
@@ -137,10 +140,11 @@ class ArchitectureDbHelper(
             put("latitude", b.latitude)
             put("longitude", b.longitude)
             put("country", b.country)
+            put("prefecture", b.prefecture)
+            put("municipality", b.municipality)
             put("location", b.location)
             put("styles_json", json.encodeToString(b.styles))
             put("summary", b.summary)
-            put("image_url", b.imageUrl)
             put("wikipedia_url", b.wikipediaUrl)
             put("wikidata_url", b.wikidataUrl)
           }

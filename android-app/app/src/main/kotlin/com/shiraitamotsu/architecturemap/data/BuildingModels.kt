@@ -13,10 +13,11 @@ data class Building(
   val latitude: Double,
   val longitude: Double,
   val country: String? = null,
+  val prefecture: String? = null,
+  val municipality: String? = null,
   val location: String? = null,
   val styles: List<String> = emptyList(),
   val summary: String? = null,
-  @SerialName("image_url") val imageUrl: String? = null,
   @SerialName("wikipedia_url") val wikipediaUrl: String? = null,
   @SerialName("wikidata_url") val wikidataUrl: String? = null,
 )

@@ -83,9 +83,8 @@ dependencies {
   implementation(libs.androidx.navigation3.runtime)
   implementation(libs.androidx.lifecycle.viewmodel.navigation3)
 
-  // Map, Serialization, Networking, Images
+  // Map, Serialization, Networking
   implementation(libs.osmdroid.android)
   implementation(libs.kotlinx.serialization.json)
   implementation(libs.okhttp)
-  implementation(libs.coil.compose)
 }

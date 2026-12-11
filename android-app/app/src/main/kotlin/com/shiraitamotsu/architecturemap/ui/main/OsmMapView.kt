@@ -5,11 +5,14 @@ import android.graphics.Color
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffColorFilter
 import android.graphics.drawable.Drawable
+import android.view.ViewGroup
+import android.widget.FrameLayout
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
@@ -113,12 +116,33 @@ fun OsmMapView(
   }
 
   AndroidView(
-    factory = { mapView },
-    modifier = modifier,
-    update = { view ->
+    factory = { ctx ->
+      // Wrap MapView inside a strictly clipped FrameLayout so osmdroid tiles never draw outside bounds
+      FrameLayout(ctx).apply {
+        layoutParams =
+          ViewGroup.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.MATCH_PARENT,
+          )
+        clipChildren = true
+        clipToPadding = true
+        clipToOutline = true
+        (mapView.parent as? ViewGroup)?.removeView(mapView)
+        addView(
+          mapView,
+          FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT,
+            FrameLayout.LayoutParams.MATCH_PARENT,
+          ),
+        )
+      }
+    },
+    modifier = modifier.clipToBounds(),
+    update = { container ->
+      val view = mapView
       val nextState = RenderedMarkerState(buildings.map { it.id }, selectedBuilding?.id)
-      if (view.tag == nextState) return@AndroidView
-      view.tag = nextState
+      if (container.tag == nextState) return@AndroidView
+      container.tag = nextState
 
       view.overlays.removeAll { it is Marker }
       for (b in buildings) {
@@ -148,6 +172,7 @@ private fun createConfiguredMapView(context: Context): MapView {
   config.osmdroidTileCache = File(appCtx.cacheDir, "osmdroid/tiles").apply { mkdirs() }
 
   return MapView(context).apply {
+    clipToOutline = true
     setTileSource(TileSourceFactory.MAPNIK)
     setMultiTouchControls(true)
     zoomController.setVisibility(CustomZoomButtonsController.Visibility.NEVER)

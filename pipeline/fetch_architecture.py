@@ -26,6 +26,23 @@ SCHEMA_VERSION = 1
 WKT_POINT_RE = re.compile(r"Point\(\s*([-+]?\d+(?:\.\d+)?)\s+([-+]?\d+(?:\.\d+)?)\s*\)")
 YEAR_RE = re.compile(r"^(-?\d+)-")
 
+JAPAN_PREFECTURES = (
+    "北海道", "青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県",
+    "茨城県", "栃木県", "群馬県", "埼玉県", "千葉県", "東京都", "神奈川県",
+    "新潟県", "富山県", "石川県", "福井県", "山梨県", "長野県", "岐阜県",
+    "静岡県", "愛知県", "三重県", "滋賀県", "京都府", "大阪府", "兵庫県",
+    "奈良県", "和歌山県", "鳥取県", "島根県", "岡山県", "広島県", "山口県",
+    "徳島県", "香川県", "愛媛県", "高知県", "福岡県", "佐賀県", "長崎県",
+    "熊本県", "大分県", "宮崎県", "鹿児島県", "沖縄県",
+)
+JAPAN_PREFECTURE_SET = set(JAPAN_PREFECTURES)
+PREF_PATTERN = "|".join(sorted(JAPAN_PREFECTURES, key=len, reverse=True))
+SUMMARY_ADMIN_RE = re.compile(
+    rf"({PREF_PATTERN})"
+    r"(?:([^\s、。・「」（）]{1,10}?市[^\s、。・「」（）]{1,8}?区"
+    r"|[^\s、。・「」（）]{1,10}?[市区町村]))?"
+)
+
 
 def build_sparql_query(preset: str, limit: int) -> str:
     """Build a SPARQL query for the requested preset."""
@@ -78,18 +95,25 @@ SELECT DISTINCT
   ?coord
   ?inception
   ?styleLabel
-  ?locationLabel
+  ?loc1Label ?loc2Label ?loc3Label ?loc4Label
   ?countryLabel
-  ?image
   ?jaWiki ?enWiki
 WHERE {{
 {inner_query}
   ?item wdt:P84 ?architect .
   OPTIONAL {{ ?item wdt:P571 ?inception . }}
   OPTIONAL {{ ?item wdt:P149 ?style . }}
-  OPTIONAL {{ ?item wdt:P131 ?location . }}
+  OPTIONAL {{
+    ?item wdt:P131 ?loc1 .
+    OPTIONAL {{
+      ?loc1 wdt:P131 ?loc2 .
+      OPTIONAL {{
+        ?loc2 wdt:P131 ?loc3 .
+        OPTIONAL {{ ?loc3 wdt:P131 ?loc4 . }}
+      }}
+    }}
+  }}
   OPTIONAL {{ ?item wdt:P17 ?country . }}
-  OPTIONAL {{ ?item wdt:P18 ?image . }}
   OPTIONAL {{
     ?item rdfs:label ?itemLabelEn .
     FILTER(LANG(?itemLabelEn) = "en")
@@ -199,6 +223,41 @@ def clean_label(value: str | None, fallback_qid: str | None = None) -> str | Non
     return value.strip()
 
 
+def extract_admin_from_chain(chain: list[str | None]) -> tuple[str | None, str | None, str | None]:
+    """Extract (prefecture, municipality, fallback_location) from P131 label chain."""
+    labels = [lbl for lbl in chain if lbl]
+    if not labels:
+        return None, None, None
+
+    prefecture: str | None = None
+    city: str | None = None
+    ward: str | None = None
+    town_village: str | None = None
+
+    for lbl in labels:
+        if prefecture is None and lbl in JAPAN_PREFECTURE_SET:
+            prefecture = lbl
+        elif city is None and lbl.endswith("市"):
+            city = lbl
+        elif ward is None and lbl.endswith("区") and lbl != "特別区":
+            ward = lbl
+        elif lbl.endswith(("町", "村")):
+            # Prefer higher-level town/village over sub-neighborhoods when walking up P131
+            town_village = lbl
+
+    municipality: str | None = None
+    if city and ward:
+        municipality = f"{city}{ward}"
+    elif city:
+        municipality = city
+    elif ward:
+        municipality = ward
+    elif town_village and prefecture:
+        municipality = town_village
+
+    return prefecture, municipality, labels[0]
+
+
 def aggregate_sparql_rows(bindings: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Group SPARQL rows by Wikidata QID into clean building records."""
     records: dict[str, dict[str, Any]] = {}
@@ -213,6 +272,12 @@ def aggregate_sparql_rows(bindings: list[dict[str, Any]]) -> list[dict[str, Any]
         coords = parse_coord(coord_str) if coord_str else None
         if coords is None:
             continue
+
+        chain = [
+            clean_label(row.get(f"loc{i}Label", {}).get("value"))
+            for i in range(1, 5)
+        ]
+        prefecture, municipality, fallback_loc = extract_admin_from_chain(chain)
 
         entry = records.get(qid)
         if entry is None:
@@ -230,10 +295,11 @@ def aggregate_sparql_rows(bindings: list[dict[str, Any]]) -> list[dict[str, Any]
                 "latitude": coords[0],
                 "longitude": coords[1],
                 "country": clean_label(row.get("countryLabel", {}).get("value")),
-                "location": clean_label(row.get("locationLabel", {}).get("value")),
+                "prefecture": prefecture,
+                "municipality": municipality,
+                "location": fallback_loc,
                 "styles": [],
                 "summary": None,
-                "image_url": normalize_image_url(row.get("image", {}).get("value")),
                 "wikipedia_url": ja_wiki or en_wiki,
                 "wikidata_url": f"https://www.wikidata.org/wiki/{qid}",
                 "_ja_title": extract_wiki_title(ja_wiki),
@@ -251,12 +317,14 @@ def aggregate_sparql_rows(bindings: list[dict[str, Any]]) -> list[dict[str, Any]
 
         if entry["inception_year"] is None:
             entry["inception_year"] = parse_year(row.get("inception", {}).get("value"))
-        if entry["location"] is None:
-            entry["location"] = clean_label(row.get("locationLabel", {}).get("value"))
+        if entry["prefecture"] is None and prefecture is not None:
+            entry["prefecture"] = prefecture
+        if entry["municipality"] is None and municipality is not None:
+            entry["municipality"] = municipality
+        if entry["location"] is None and fallback_loc is not None:
+            entry["location"] = fallback_loc
         if entry["country"] is None:
             entry["country"] = clean_label(row.get("countryLabel", {}).get("value"))
-        if entry["image_url"] is None:
-            entry["image_url"] = normalize_image_url(row.get("image", {}).get("value"))
 
     result = list(records.values())
     result.sort(key=lambda b: (b["name"], b["id"]))
@@ -351,6 +419,21 @@ def enrich_with_summaries(buildings: list[dict[str, Any]], max_chars: int = 400)
         if not summary and en_title:
             summary = en_summaries.get(en_title) or en_summaries.get(en_title.replace("_", " "))
         b["summary"] = summary
+
+        # Fallback: extract Japanese prefecture/municipality from Wikipedia intro
+        if summary and (not b.get("prefecture") or not b.get("municipality")):
+            match = SUMMARY_ADMIN_RE.search(summary)
+            if match:
+                if not b.get("prefecture"):
+                    b["prefecture"] = match.group(1)
+                if not b.get("municipality") and match.group(2):
+                    b["municipality"] = match.group(2)
+
+        # Normalize location display string
+        pref = b.get("prefecture")
+        muni = b.get("municipality")
+        if pref or muni:
+            b["location"] = f"{pref or ''}{muni or ''}"
 
 
 def write_outputs(buildings: list[dict[str, Any]], out_dir: Path, preset: str) -> tuple[Path, Path]:
