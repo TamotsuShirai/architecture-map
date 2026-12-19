@@ -4,10 +4,13 @@ import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -16,24 +19,36 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
+import androidx.compose.material.icons.filled.BubbleChart
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.FitScreen
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Map
+import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.MyLocation
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -57,21 +72,30 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.shiraitamotsu.architecturemap.data.AppPreferences
 import com.shiraitamotsu.architecturemap.data.Building
 import com.shiraitamotsu.architecturemap.data.DefaultArchitectureRepository
 import com.shiraitamotsu.architecturemap.data.GitHubDataConfig
+import com.shiraitamotsu.architecturemap.data.MAX_VISIBLE_PINS_ALLOWED
+import com.shiraitamotsu.architecturemap.data.MIN_VISIBLE_PINS
 import com.shiraitamotsu.architecturemap.data.SyncMetadata
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+
+private val CLUSTER_BLUE = Color(0xFF1976D2)
+private val PIN_RED = Color(0xFFD32F2F)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -80,11 +104,20 @@ fun MainScreen(
 ) {
   val context = LocalContext.current
   val repository = remember(context) { DefaultArchitectureRepository(context) }
+  val appPreferences = remember(context) { AppPreferences(context) }
   val viewModel: MainScreenViewModel =
-    viewModel(factory = MainScreenViewModel.Factory(repository))
+    viewModel(
+      factory =
+        MainScreenViewModel.Factory(
+          repository = repository,
+          initialMaxVisiblePins = appPreferences.loadMaxVisiblePins(),
+          onSaveMaxVisiblePins = appPreferences::saveMaxVisiblePins,
+        )
+    )
 
   val uiState by viewModel.uiState.collectAsStateWithLifecycle()
   val snackbarHostState = remember { SnackbarHostState() }
+  var menuExpanded by remember { mutableStateOf(false) }
 
   var hasLocationPermission by remember {
     mutableStateOf(
@@ -118,55 +151,144 @@ fun MainScreen(
     modifier = modifier.fillMaxSize(),
     snackbarHost = { SnackbarHost(snackbarHostState) },
     topBar = {
-      // Keep TopAppBar + SearchAndModeBar in a single elevated Surface above the map
+      // Fixed-height header surface above the map; progress indicator overlays without shifting height
       Surface(
         color = MaterialTheme.colorScheme.surface,
         shadowElevation = 4.dp,
         modifier = Modifier.fillMaxWidth().zIndex(2f),
       ) {
-        Column(modifier = Modifier.fillMaxWidth()) {
-          TopAppBar(
-            title = {
-              Column {
-                Text("名建築マップ", maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(
-                  text = "${uiState.buildings.size} / ${uiState.totalCount} 件",
-                  style = MaterialTheme.typography.labelSmall,
-                  color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-              }
-            },
-            colors =
-              TopAppBarDefaults.topAppBarColors(
-                containerColor = MaterialTheme.colorScheme.surface,
-              ),
-            actions = {
-              IconButton(
-                onClick = { viewModel.syncFromGitHub() },
-                enabled = !uiState.isSyncing,
-              ) {
-                if (uiState.isSyncing) {
-                  CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
-                } else {
-                  Icon(Icons.Default.Refresh, contentDescription = "GitHubから手動更新")
+        Box(modifier = Modifier.fillMaxWidth()) {
+          Column(modifier = Modifier.fillMaxWidth()) {
+            TopAppBar(
+              title = {
+                Column {
+                  Text("名建築マップ", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                  Text(
+                    text = "${uiState.buildings.size} / ${uiState.totalCount} 件",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                  )
                 }
-              }
-              IconButton(onClick = { viewModel.setInfoDialogVisible(true) }) {
-                Icon(Icons.Default.Info, contentDescription = "データ情報・出典")
-              }
-            },
-          )
+              },
+              colors =
+                TopAppBarDefaults.topAppBarColors(
+                  containerColor = MaterialTheme.colorScheme.surface,
+                ),
+              actions = {
+                Box {
+                  IconButton(onClick = { menuExpanded = true }) {
+                    Icon(Icons.Default.Menu, contentDescription = "メニュー")
+                  }
+                  DropdownMenu(
+                    expanded = menuExpanded,
+                    onDismissRequest = { menuExpanded = false },
+                  ) {
+                    DropdownMenuItem(
+                      text = { Text("マップ表示") },
+                      leadingIcon = { Icon(Icons.Default.Map, contentDescription = null) },
+                      trailingIcon = {
+                        if (uiState.viewMode == ViewMode.MAP) {
+                          Icon(Icons.Default.Check, contentDescription = "選択中")
+                        }
+                      },
+                      onClick = {
+                        menuExpanded = false
+                        viewModel.onViewModeChange(ViewMode.MAP)
+                      },
+                    )
+                    DropdownMenuItem(
+                      text = { Text("一覧表示") },
+                      leadingIcon = {
+                        Icon(Icons.AutoMirrored.Filled.List, contentDescription = null)
+                      },
+                      trailingIcon = {
+                        if (uiState.viewMode == ViewMode.LIST) {
+                          Icon(Icons.Default.Check, contentDescription = "選択中")
+                        }
+                      },
+                      onClick = {
+                        menuExpanded = false
+                        viewModel.onViewModeChange(ViewMode.LIST)
+                      },
+                    )
+                    HorizontalDivider()
+                    DropdownMenuItem(
+                      text = {
+                        Text(
+                          if (uiState.preferCluster) "個別ピン表示へ切替" else "都道府県クラスタへ切替"
+                        )
+                      },
+                      leadingIcon = {
+                        Icon(
+                          if (uiState.preferCluster) Icons.Default.LocationOn
+                          else Icons.Default.BubbleChart,
+                          contentDescription = null,
+                        )
+                      },
+                      onClick = {
+                        menuExpanded = false
+                        viewModel.toggleClusterMode()
+                      },
+                    )
+                    DropdownMenuItem(
+                      text = { Text("最新データの更新") },
+                      leadingIcon = {
+                        if (uiState.isSyncing) {
+                          CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
+                        } else {
+                          Icon(Icons.Default.Refresh, contentDescription = null)
+                        }
+                      },
+                      enabled = !uiState.isSyncing,
+                      onClick = {
+                        menuExpanded = false
+                        viewModel.syncFromGitHub()
+                      },
+                    )
+                    DropdownMenuItem(
+                      text = {
+                        Column {
+                          Text("描画ピンの上限値設定")
+                          Text(
+                            text = "現在: ${uiState.maxVisiblePins} 件",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                          )
+                        }
+                      },
+                      leadingIcon = { Icon(Icons.Default.Tune, contentDescription = null) },
+                      onClick = {
+                        menuExpanded = false
+                        viewModel.setPinLimitDialogVisible(true)
+                      },
+                    )
+                    HorizontalDivider()
+                    DropdownMenuItem(
+                      text = { Text("情報・ライセンス") },
+                      leadingIcon = { Icon(Icons.Default.Info, contentDescription = null) },
+                      onClick = {
+                        menuExpanded = false
+                        viewModel.setInfoDialogVisible(true)
+                      },
+                    )
+                  }
+                }
+              },
+            )
 
-          if (uiState.isSyncing) {
-            LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+            CompactSearchBar(
+              query = uiState.searchQuery,
+              onQueryChange = viewModel::onSearchQueryChange,
+            )
           }
 
-          SearchAndModeBar(
-            query = uiState.searchQuery,
-            viewMode = uiState.viewMode,
-            onQueryChange = viewModel::onSearchQueryChange,
-            onViewModeChange = viewModel::onViewModeChange,
-          )
+          if (uiState.isSyncing) {
+            LinearProgressIndicator(
+              modifier = Modifier.fillMaxWidth().align(Alignment.BottomCenter),
+            )
+          }
         }
       }
     },
@@ -189,10 +311,30 @@ fun MainScreen(
               OsmMapView(
                 buildings = uiState.buildings,
                 selectedBuilding = uiState.selectedBuilding,
+                preferCluster = uiState.preferCluster,
+                maxVisiblePins = uiState.maxVisiblePins,
                 hasLocationPermission = hasLocationPermission,
                 cameraCommands = viewModel.cameraCommands,
                 onBuildingClick = { viewModel.selectBuilding(it, focusMap = false) },
+                onClusterClick = { viewModel.zoomIntoCluster(it) },
+                onViewportStatsChanged = viewModel::onViewportStatsChanged,
                 modifier = Modifier.fillMaxSize().clipToBounds(),
+              )
+
+              // Status badge at top-left inside map area
+              MapStatusBadge(
+                stats = uiState.mapStats,
+                maxVisiblePins = uiState.maxVisiblePins,
+                modifier = Modifier.align(Alignment.TopStart).padding(12.dp),
+              )
+
+              // Cluster <-> Individual toggle button at bottom-left
+              ClusterToggleButton(
+                isClustered = uiState.mapStats.isClustered,
+                preferCluster = uiState.preferCluster,
+                isAutoClustered = uiState.mapStats.isAutoClustered,
+                onClick = { viewModel.toggleClusterMode() },
+                modifier = Modifier.align(Alignment.BottomStart).padding(16.dp),
               )
 
               Column(
@@ -251,6 +393,14 @@ fun MainScreen(
     )
   }
 
+  if (uiState.showPinLimitDialog) {
+    PinLimitDialog(
+      currentLimit = uiState.maxVisiblePins,
+      onSave = { viewModel.updateMaxVisiblePins(it) },
+      onDismiss = { viewModel.setPinLimitDialogVisible(false) },
+    )
+  }
+
   if (uiState.showInfoDialog) {
     DataInfoDialog(
       metadata = uiState.syncMetadata,
@@ -264,52 +414,154 @@ fun MainScreen(
 }
 
 @Composable
-private fun SearchAndModeBar(
+private fun CompactSearchBar(
   query: String,
-  viewMode: ViewMode,
   onQueryChange: (String) -> Unit,
-  onViewModeChange: (ViewMode) -> Unit,
 ) {
-  Column(
-    modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp),
-    verticalArrangement = Arrangement.spacedBy(6.dp),
+  Box(
+    modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp).padding(bottom = 10.dp),
   ) {
-    OutlinedTextField(
-      value = query,
-      onValueChange = onQueryChange,
-      modifier = Modifier.fillMaxWidth(),
-      singleLine = true,
-      placeholder = { Text("建物名・建築家・都道府県・市区町村・様式") },
-      leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
-      trailingIcon = {
+    Surface(
+      shape = RoundedCornerShape(12.dp),
+      color = MaterialTheme.colorScheme.surfaceContainerLow,
+      border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+      modifier = Modifier.fillMaxWidth().height(46.dp),
+    ) {
+      Row(
+        modifier = Modifier.fillMaxSize().padding(horizontal = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+      ) {
+        Icon(
+          imageVector = Icons.Default.Search,
+          contentDescription = null,
+          tint = MaterialTheme.colorScheme.onSurfaceVariant,
+          modifier = Modifier.size(20.dp),
+        )
+        Spacer(Modifier.width(8.dp))
+        Box(
+          modifier = Modifier.weight(1f),
+          contentAlignment = Alignment.CenterStart,
+        ) {
+          if (query.isEmpty()) {
+            Text(
+              text = "建物名・建築家など",
+              style = MaterialTheme.typography.bodyMedium,
+              color = MaterialTheme.colorScheme.onSurfaceVariant,
+              maxLines = 1,
+              overflow = TextOverflow.Ellipsis,
+            )
+          }
+          BasicTextField(
+            value = query,
+            onValueChange = { text -> onQueryChange(text.replace('\n', ' ')) },
+            singleLine = true,
+            maxLines = 1,
+            textStyle =
+              MaterialTheme.typography.bodyMedium.copy(
+                color = MaterialTheme.colorScheme.onSurface,
+              ),
+            cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
+            modifier = Modifier.fillMaxWidth(),
+          )
+        }
         if (query.isNotEmpty()) {
-          IconButton(onClick = { onQueryChange("") }) {
-            Icon(Icons.Default.Close, contentDescription = "クリア")
+          IconButton(
+            onClick = { onQueryChange("") },
+            modifier = Modifier.size(32.dp),
+          ) {
+            Icon(
+              imageVector = Icons.Default.Close,
+              contentDescription = "クリア",
+              modifier = Modifier.size(18.dp),
+            )
           }
         }
-      },
-    )
+      }
+    }
+  }
+}
 
+@Composable
+private fun MapStatusBadge(
+  stats: MapViewportStats,
+  maxVisiblePins: Int,
+  modifier: Modifier = Modifier,
+) {
+  val text =
+    when {
+      stats.isAutoClustered ->
+        "上限(${maxVisiblePins})超過のためクラスタ表示・画面内 ${stats.inViewportCount}件"
+      stats.isClustered -> "都道府県クラスタ ${stats.renderedCount}件（画面内 ${stats.inViewportCount}件）"
+      else -> "画面内 ${stats.renderedCount}件"
+    }
+  val bgColor =
+    if (stats.isClustered) {
+      CLUSTER_BLUE.copy(alpha = 0.90f)
+    } else {
+      MaterialTheme.colorScheme.surface.copy(alpha = 0.90f)
+    }
+  val contentColor =
+    if (stats.isClustered) Color.White else MaterialTheme.colorScheme.onSurface
+
+  Surface(
+    modifier = modifier,
+    shape = RoundedCornerShape(16.dp),
+    color = bgColor,
+    shadowElevation = 2.dp,
+  ) {
+    Text(
+      text = text,
+      style = MaterialTheme.typography.labelSmall,
+      color = contentColor,
+      maxLines = 1,
+      overflow = TextOverflow.Ellipsis,
+      modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+    )
+  }
+}
+
+@Composable
+private fun ClusterToggleButton(
+  isClustered: Boolean,
+  preferCluster: Boolean,
+  isAutoClustered: Boolean,
+  onClick: () -> Unit,
+  modifier: Modifier = Modifier,
+) {
+  val activeColor = if (isClustered) CLUSTER_BLUE else PIN_RED
+  val label =
+    when {
+      isAutoClustered -> "自動クラスタ"
+      preferCluster -> "クラスタ表示"
+      else -> "個別ピン"
+    }
+
+  Surface(
+    onClick = onClick,
+    modifier = modifier,
+    shape = RoundedCornerShape(20.dp),
+    color = MaterialTheme.colorScheme.surface,
+    shadowElevation = 4.dp,
+    border = BorderStroke(1.5.dp, activeColor),
+  ) {
     Row(
-      horizontalArrangement = Arrangement.spacedBy(8.dp),
+      modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+      verticalAlignment = Alignment.CenterVertically,
+      horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-      FilterChip(
-        selected = viewMode == ViewMode.MAP,
-        onClick = { onViewModeChange(ViewMode.MAP) },
-        label = { Text("マップ") },
-        leadingIcon = { Icon(Icons.Default.Map, contentDescription = null, modifier = Modifier.size(18.dp)) },
+      Icon(
+        imageVector =
+          if (isClustered) Icons.Default.BubbleChart else Icons.Default.LocationOn,
+        contentDescription = "クラスタ表示と個別ピン表示を切替",
+        tint = activeColor,
+        modifier = Modifier.size(18.dp),
       )
-      FilterChip(
-        selected = viewMode == ViewMode.LIST,
-        onClick = { onViewModeChange(ViewMode.LIST) },
-        label = { Text("一覧") },
-        leadingIcon = {
-          Icon(
-            Icons.AutoMirrored.Filled.List,
-            contentDescription = null,
-            modifier = Modifier.size(18.dp),
-          )
-        },
+      Text(
+        text = label,
+        style = MaterialTheme.typography.labelMedium,
+        fontWeight = FontWeight.SemiBold,
+        color = activeColor,
+        maxLines = 1,
       )
     }
   }
@@ -380,6 +632,65 @@ private fun BuildingListView(
       }
     }
   }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun PinLimitDialog(
+  currentLimit: Int,
+  onSave: (Int) -> Unit,
+  onDismiss: () -> Unit,
+) {
+  var text by remember(currentLimit) { mutableStateOf(currentLimit.toString()) }
+  val parsed = text.trim().toIntOrNull()
+  val isValid = parsed != null && parsed in MIN_VISIBLE_PINS..MAX_VISIBLE_PINS_ALLOWED
+  val presets = listOf(100, 300, 500, 1000, 2000, 5000)
+
+  AlertDialog(
+    onDismissRequest = onDismiss,
+    title = { Text("描画ピンの上限値設定") },
+    text = {
+      Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Text(
+          text = "画面内の個別ピン数がこの値を超えると、自動的に都道府県クラスタ（青色）へ切り替わります。",
+          style = MaterialTheme.typography.bodySmall,
+        )
+        OutlinedTextField(
+          value = text,
+          onValueChange = { input -> text = input.filter { it.isDigit() }.take(5) },
+          label = { Text("上限値（$MIN_VISIBLE_PINS〜$MAX_VISIBLE_PINS_ALLOWED）") },
+          singleLine = true,
+          isError = !isValid,
+          keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+          modifier = Modifier.fillMaxWidth(),
+        )
+        FlowRow(
+          horizontalArrangement = Arrangement.spacedBy(6.dp),
+          verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+          presets.forEach { preset ->
+            AssistChip(
+              onClick = { text = preset.toString() },
+              label = { Text(preset.toString()) },
+            )
+          }
+        }
+      }
+    },
+    confirmButton = {
+      TextButton(
+        onClick = { parsed?.let(onSave) },
+        enabled = isValid,
+      ) {
+        Text("保存")
+      }
+    },
+    dismissButton = {
+      TextButton(onClick = onDismiss) {
+        Text("キャンセル")
+      }
+    },
+  )
 }
 
 @Composable

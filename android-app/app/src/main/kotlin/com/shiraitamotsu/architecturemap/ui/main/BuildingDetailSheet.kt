@@ -20,6 +20,7 @@ import androidx.compose.material.icons.filled.Category
 import androidx.compose.material.icons.filled.CenterFocusStrong
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -228,11 +229,28 @@ fun BuildingDetailSheet(
           Text("地図で中心表示")
         }
 
+        OutlinedButton(
+          onClick = {
+            val query =
+              listOfNotNull(building.name, building.architects.firstOrNull())
+                .joinToString(" ")
+            val url = "https://www.google.com/search?q=${Uri.encode(query)}"
+            runCatching {
+              context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+            }
+          },
+        ) {
+          Icon(Icons.Default.Search, contentDescription = null)
+          Spacer(Modifier.width(6.dp))
+          Text("Google検索")
+        }
+
         if (!building.wikipediaUrl.isNullOrBlank()) {
           OutlinedButton(
             onClick = {
-              val intent = Intent(Intent.ACTION_VIEW, Uri.parse(building.wikipediaUrl))
-              context.startActivity(intent)
+              runCatching {
+                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(building.wikipediaUrl)))
+              }
             },
           ) {
             Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null)
@@ -244,8 +262,9 @@ fun BuildingDetailSheet(
         if (!building.wikidataUrl.isNullOrBlank()) {
           OutlinedButton(
             onClick = {
-              val intent = Intent(Intent.ACTION_VIEW, Uri.parse(building.wikidataUrl))
-              context.startActivity(intent)
+              runCatching {
+                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(building.wikidataUrl)))
+              }
             },
           ) {
             Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null)

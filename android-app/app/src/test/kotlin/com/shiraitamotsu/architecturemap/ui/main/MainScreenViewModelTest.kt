@@ -5,7 +5,9 @@ import com.shiraitamotsu.architecturemap.data.Building
 import com.shiraitamotsu.architecturemap.data.SyncMetadata
 import com.shiraitamotsu.architecturemap.data.SyncResult
 import junit.framework.TestCase.assertEquals
+import junit.framework.TestCase.assertFalse
 import junit.framework.TestCase.assertNull
+import junit.framework.TestCase.assertTrue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -69,6 +71,66 @@ class MainScreenViewModelTest {
     assertEquals("20261211-000002", viewModel.uiState.value.syncMetadata?.dataVersion)
 
     job.cancel()
+  }
+
+  @Test
+  fun maxVisiblePins_updatesAndInvokesCallback() = runTest {
+    var savedLimit: Int? = null
+    val repo = FakeArchitectureRepository()
+    val viewModel =
+      MainScreenViewModel(
+        repository = repo,
+        initialMaxVisiblePins = 1000,
+        onSaveMaxVisiblePins = { savedLimit = it },
+      )
+    val job = backgroundScope.launch(testDispatcher) { viewModel.uiState.collect() }
+
+    assertEquals(1000, viewModel.uiState.value.maxVisiblePins)
+    assertFalse(viewModel.uiState.value.preferCluster)
+
+    viewModel.updateMaxVisiblePins(500)
+    assertEquals(500, viewModel.uiState.value.maxVisiblePins)
+    assertEquals(500, savedLimit)
+
+    viewModel.toggleClusterMode()
+    assertTrue(viewModel.uiState.value.preferCluster)
+
+    job.cancel()
+  }
+
+  @Test
+  fun computeMapPins_filtersByViewportAndAutoClustersOverLimit() {
+    val tokyo1 =
+      Building("Q1", "T1", latitude = 35.68, longitude = 139.76, prefecture = "東京都")
+    val tokyo2 =
+      Building("Q2", "T2", latitude = 35.69, longitude = 139.77, prefecture = "東京都")
+    val osaka1 =
+      Building("Q3", "O1", latitude = 34.67, longitude = 135.50, prefecture = "大阪府")
+    val all = listOf(tokyo1, tokyo2, osaka1)
+    val clusters = buildPrefectureClusters(all)
+
+    val tokyoViewport = MapViewport(north = 35.75, south = 35.60, east = 139.85, west = 139.65)
+    val individual =
+      computeMapPins(all, clusters, tokyoViewport, preferCluster = false, maxIndividualPins = 10)
+    assertTrue(individual is ComputedMapPins.Individual)
+    assertEquals(2, (individual as ComputedMapPins.Individual).buildings.size)
+    assertFalse(individual.isAutoClustered)
+
+    val autoClustered =
+      computeMapPins(all, clusters, tokyoViewport, preferCluster = false, maxIndividualPins = 1)
+    assertTrue(autoClustered is ComputedMapPins.Clustered)
+    val clusteredResult = autoClustered as ComputedMapPins.Clustered
+    assertTrue(clusteredResult.isAutoClustered)
+    assertEquals(1, clusteredResult.clusters.size)
+    assertEquals("東京都", clusteredResult.clusters.first().label)
+    assertEquals(2, clusteredResult.clusters.first().count)
+
+    val japanViewport = MapViewport(north = 46.0, south = 30.0, east = 146.0, west = 128.0)
+    val manualCluster =
+      computeMapPins(all, clusters, japanViewport, preferCluster = true, maxIndividualPins = 1000)
+    assertTrue(manualCluster is ComputedMapPins.Clustered)
+    assertFalse(manualCluster.isAutoClustered)
+    assertEquals(2, (manualCluster as ComputedMapPins.Clustered).clusters.size)
   }
 }
 

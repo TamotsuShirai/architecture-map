@@ -5,6 +5,9 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.shiraitamotsu.architecturemap.data.ArchitectureRepository
 import com.shiraitamotsu.architecturemap.data.Building
+import com.shiraitamotsu.architecturemap.data.DEFAULT_MAX_VISIBLE_PINS
+import com.shiraitamotsu.architecturemap.data.MAX_VISIBLE_PINS_ALLOWED
+import com.shiraitamotsu.architecturemap.data.MIN_VISIBLE_PINS
 import com.shiraitamotsu.architecturemap.data.SyncMetadata
 import com.shiraitamotsu.architecturemap.data.SyncResult
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -34,21 +37,32 @@ data class MainUiState(
   val totalCount: Int = 0,
   val searchQuery: String = "",
   val viewMode: ViewMode = ViewMode.MAP,
+  val preferCluster: Boolean = false,
+  val maxVisiblePins: Int = DEFAULT_MAX_VISIBLE_PINS,
+  val mapStats: MapViewportStats = MapViewportStats(),
   val selectedBuilding: Building? = null,
   val syncMetadata: SyncMetadata? = null,
   val showInfoDialog: Boolean = false,
+  val showPinLimitDialog: Boolean = false,
 )
 
 class MainScreenViewModel(
   private val repository: ArchitectureRepository,
+  initialMaxVisiblePins: Int = DEFAULT_MAX_VISIBLE_PINS,
+  private val onSaveMaxVisiblePins: (Int) -> Unit = {},
 ) : ViewModel() {
 
   private val searchQuery = MutableStateFlow("")
   private val viewMode = MutableStateFlow(ViewMode.MAP)
+  private val preferCluster = MutableStateFlow(false)
+  private val maxVisiblePins =
+    MutableStateFlow(initialMaxVisiblePins.coerceIn(MIN_VISIBLE_PINS, MAX_VISIBLE_PINS_ALLOWED))
+  private val mapStats = MutableStateFlow(MapViewportStats())
   private val selectedBuilding = MutableStateFlow<Building?>(null)
   private val isLoading = MutableStateFlow(true)
   private val isSyncing = MutableStateFlow(false)
   private val showInfoDialog = MutableStateFlow(false)
+  private val showPinLimitDialog = MutableStateFlow(false)
 
   private val _cameraCommands = MutableSharedFlow<CameraCommand>(extraBufferCapacity = 4)
   val cameraCommands = _cameraCommands.asSharedFlow()
@@ -56,32 +70,40 @@ class MainScreenViewModel(
   private val _messages = MutableSharedFlow<String>(extraBufferCapacity = 4)
   val messages = _messages.asSharedFlow()
 
-  private data class UiFlags(
+  private data class DisplayFlags(
     val query: String,
     val mode: ViewMode,
+    val preferCluster: Boolean,
+    val maxPins: Int,
+    val stats: MapViewportStats,
+  )
+
+  private data class StatusFlags(
     val selected: Building?,
     val loading: Boolean,
     val syncing: Boolean,
     val infoOpen: Boolean,
+    val pinLimitOpen: Boolean,
   )
 
-  private val uiFlags =
-    combine(
-      searchQuery,
-      viewMode,
-      selectedBuilding,
-      isLoading,
-      isSyncing,
-      showInfoDialog,
-    ) { values ->
-      UiFlags(
-        query = values[0] as String,
-        mode = values[1] as ViewMode,
-        selected = values[2] as Building?,
-        loading = values[3] as Boolean,
-        syncing = values[4] as Boolean,
-        infoOpen = values[5] as Boolean,
-      )
+  private val displayFlags =
+    combine(searchQuery, viewMode, preferCluster, maxVisiblePins, mapStats) {
+      query,
+      mode,
+      cluster,
+      maxPins,
+      stats ->
+      DisplayFlags(query, mode, cluster, maxPins, stats)
+    }
+
+  private val statusFlags =
+    combine(selectedBuilding, isLoading, isSyncing, showInfoDialog, showPinLimitDialog) {
+      selected,
+      loading,
+      syncing,
+      infoOpen,
+      pinLimitOpen ->
+      StatusFlags(selected, loading, syncing, infoOpen, pinLimitOpen)
     }
 
   private val allBuildingsState: StateFlow<List<Building>> =
@@ -92,24 +114,32 @@ class MainScreenViewModel(
     )
 
   val uiState: StateFlow<MainUiState> =
-    combine(allBuildingsState, repository.syncMetadata, uiFlags) { allBuildings, meta, flags ->
-        val filtered = filterBuildings(allBuildings, flags.query)
-        MainUiState(
-          isLoading = flags.loading,
-          isSyncing = flags.syncing,
-          buildings = filtered,
-          totalCount = allBuildings.size,
-          searchQuery = flags.query,
-          viewMode = flags.mode,
-          selectedBuilding = flags.selected,
-          syncMetadata = meta,
-          showInfoDialog = flags.infoOpen,
-        )
-      }
+    combine(allBuildingsState, repository.syncMetadata, displayFlags, statusFlags) {
+      allBuildings,
+      meta,
+      display,
+      status ->
+      val filtered = filterBuildings(allBuildings, display.query)
+      MainUiState(
+        isLoading = status.loading,
+        isSyncing = status.syncing,
+        buildings = filtered,
+        totalCount = allBuildings.size,
+        searchQuery = display.query,
+        viewMode = display.mode,
+        preferCluster = display.preferCluster,
+        maxVisiblePins = display.maxPins,
+        mapStats = display.stats,
+        selectedBuilding = status.selected,
+        syncMetadata = meta,
+        showInfoDialog = status.infoOpen,
+        showPinLimitDialog = status.pinLimitOpen,
+      )
+    }
       .stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5000),
-        initialValue = MainUiState(),
+        initialValue = MainUiState(maxVisiblePins = maxVisiblePins.value),
       )
 
   init {
@@ -143,6 +173,45 @@ class MainScreenViewModel(
 
   fun onViewModeChange(mode: ViewMode) {
     viewMode.value = mode
+  }
+
+  fun toggleClusterMode() {
+    val stats = mapStats.value
+    if (!preferCluster.value && stats.isAutoClustered) {
+      _messages.tryEmit(
+        "画面内(${stats.inViewportCount}件)が上限(${maxVisiblePins.value}件)を超えているため都道府県クラスタ表示中です。ズームインするかメニューで上限値を変更してください"
+      )
+      return
+    }
+    preferCluster.value = !preferCluster.value
+  }
+
+  fun setClusterMode(cluster: Boolean) {
+    preferCluster.value = cluster
+  }
+
+  fun zoomIntoCluster(cluster: PrefectureCluster) {
+    if (cluster.buildings.isEmpty()) return
+    preferCluster.value = false
+    _cameraCommands.tryEmit(CameraCommand.FitBuildings(cluster.buildings))
+  }
+
+  fun onViewportStatsChanged(stats: MapViewportStats) {
+    if (mapStats.value != stats) {
+      mapStats.value = stats
+    }
+  }
+
+  fun setPinLimitDialogVisible(visible: Boolean) {
+    showPinLimitDialog.value = visible
+  }
+
+  fun updateMaxVisiblePins(limit: Int) {
+    val coerced = limit.coerceIn(MIN_VISIBLE_PINS, MAX_VISIBLE_PINS_ALLOWED)
+    maxVisiblePins.value = coerced
+    onSaveMaxVisiblePins(coerced)
+    showPinLimitDialog.value = false
+    _messages.tryEmit("個別ピンの描画上限を ${coerced}件 に設定しました")
   }
 
   fun selectBuilding(building: Building?, focusMap: Boolean = false) {
@@ -211,10 +280,16 @@ class MainScreenViewModel(
 
   class Factory(
     private val repository: ArchitectureRepository,
+    private val initialMaxVisiblePins: Int = DEFAULT_MAX_VISIBLE_PINS,
+    private val onSaveMaxVisiblePins: (Int) -> Unit = {},
   ) : ViewModelProvider.Factory {
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
-      return MainScreenViewModel(repository) as T
+      return MainScreenViewModel(
+        repository = repository,
+        initialMaxVisiblePins = initialMaxVisiblePins,
+        onSaveMaxVisiblePins = onSaveMaxVisiblePins,
+      ) as T
     }
   }
 }
